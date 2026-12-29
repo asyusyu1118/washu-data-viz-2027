@@ -48,9 +48,9 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 .scatter-point{cursor:pointer}
 .jumpnav{font-family:var(--ui);font-size:.92rem;margin:10px 0 4px}
 .jumpnav a{color:#005A8C;margin-right:14px;white-space:nowrap}
-.scatter-card{font-family:var(--ui);background:var(--card);border-left:5px solid #CC79A7;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scatter-card[hidden]{display:none}.scatter-card{font-family:var(--ui);background:var(--card);border-left:5px solid #CC79A7;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .scatter-card button{min-height:40px;padding:7px 14px;font:inherit;font-weight:bold;border:1.5px solid #005A8C;border-radius:4px;background:#005A8C;color:#fff;cursor:pointer}
-.timeline li.tile-btn{cursor:pointer}
+.timeline li.tile-btn,ol.bars li.tile-btn{cursor:pointer}ol.bars li.tile-btn:hover,ol.bars li.tile-btn:focus-visible{outline:2.5px solid #005A8C;outline-offset:2px}
 .timeline li.tile-btn:hover,.timeline li.tile-btn:focus-visible{outline:2.5px solid #005A8C;outline-offset:2px}
 </style></head><body>
 <header>
@@ -181,7 +181,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <div class="scroll-x" tabindex="0" role="region" aria-label="Figure 1c scatter plot, scroll horizontally on small screens"><svg viewBox="0 0 1080 430" role="img" aria-labelledby="scatterTitle scatterDesc">
 <title id="scatterTitle">All 499 titles by total checkouts and peak-to-average ratio</title>
 <desc id="scatterDesc">Each point is one of 499 titles. The horizontal axis is total checkouts from 2006 to 2024 on a logarithmic scale. The vertical axis is the peak year divided by the average year. The median ratio is 1.85. Two hundred titles have a ratio of at least 2, and 62 have a ratio of at least 3. A Wrinkle in Time is high at 5.2 times, The Handmaid's Tale 3.9, Pride and Prejudice 3.4, Gone Girl 2.8, and Twilight 2.2. Charlotte's Web is steadier at 1.3 times.</desc>
-<text x="80" y="36" font-size="13.5" fill="#5F6D78">1× = steady every year · higher = one peak year dominates</text><text x="772" y="52" text-anchor="end" font-size="14" font-style="italic" fill="#7A8794">Popular &amp; wave-driven</text><text x="772" y="348" text-anchor="end" font-size="14" font-style="italic" fill="#7A8794">Steady classics</text><line x1="80" y1="360.0" x2="780" y2="360.0" stroke="#5F6D78"/><text x="72" y="364.0" text-anchor="end" font-size="13" fill="#333">1×</text><line x1="80" y1="303.6" x2="780" y2="303.6" stroke="#D9DEE3"/><text x="72" y="307.6" text-anchor="end" font-size="13" fill="#333">2×</text><line x1="80" y1="247.3" x2="780" y2="247.3" stroke="#D9DEE3"/><text x="72" y="251.3" text-anchor="end" font-size="13" fill="#333">3×</text><line x1="80" y1="190.9" x2="780" y2="190.9" stroke="#D9DEE3"/><text x="72" y="194.9" text-anchor="end" font-size="13" fill="#333">4×</text><line x1="80" y1="134.5" x2="780" y2="134.5" stroke="#D9DEE3"/><text x="72" y="138.5" text-anchor="end" font-size="13" fill="#333">5×</text><line x1="80" y1="78.2" x2="780" y2="78.2" stroke="#D9DEE3"/><text x="72" y="82.2" text-anchor="end" font-size="13" fill="#333">6×</text><line x1="274.3" y1="50" x2="274.3" y2="360" stroke="#EEF3F7"/><text x="274.3" y="382" text-anchor="middle" font-size="13" fill="#333">100</text><line x1="468.7" y1="50" x2="468.7" y2="360" stroke="#EEF3F7"/><text x="468.7" y="382" text-anchor="middle" font-size="13" fill="#333">1,000</text><line x1="663.0" y1="50" x2="663.0" y2="360" stroke="#EEF3F7"/><text x="663.0" y="382" text-anchor="middle" font-size="13" fill="#333">10,000</text><line x1="755.7" y1="50" x2="755.7" y2="360" stroke="#EEF3F7"/><text x="755.7" y="382" text-anchor="middle" font-size="13" fill="#333">30,000</text>
+<text x="80" y="36" font-size="13.5" fill="#5F6D78">1× = steady every year · higher = one peak year dominates</text><line x1="80" y1="360.0" x2="780" y2="360.0" stroke="#5F6D78"/><text x="72" y="364.0" text-anchor="end" font-size="13" fill="#333">1×</text><line x1="80" y1="303.6" x2="780" y2="303.6" stroke="#D9DEE3"/><text x="72" y="307.6" text-anchor="end" font-size="13" fill="#333">2×</text><line x1="80" y1="247.3" x2="780" y2="247.3" stroke="#D9DEE3"/><text x="72" y="251.3" text-anchor="end" font-size="13" fill="#333">3×</text><line x1="80" y1="190.9" x2="780" y2="190.9" stroke="#D9DEE3"/><text x="72" y="194.9" text-anchor="end" font-size="13" fill="#333">4×</text><line x1="80" y1="134.5" x2="780" y2="134.5" stroke="#D9DEE3"/><text x="72" y="138.5" text-anchor="end" font-size="13" fill="#333">5×</text><line x1="80" y1="78.2" x2="780" y2="78.2" stroke="#D9DEE3"/><text x="72" y="82.2" text-anchor="end" font-size="13" fill="#333">6×</text><line x1="274.3" y1="50" x2="274.3" y2="360" stroke="#EEF3F7"/><text x="274.3" y="382" text-anchor="middle" font-size="13" fill="#333">100</text><line x1="468.7" y1="50" x2="468.7" y2="360" stroke="#EEF3F7"/><text x="468.7" y="382" text-anchor="middle" font-size="13" fill="#333">1,000</text><line x1="663.0" y1="50" x2="663.0" y2="360" stroke="#EEF3F7"/><text x="663.0" y="382" text-anchor="middle" font-size="13" fill="#333">10,000</text><line x1="755.7" y1="50" x2="755.7" y2="360" stroke="#EEF3F7"/><text x="755.7" y="382" text-anchor="middle" font-size="13" fill="#333">30,000</text>
 <line x1="80" y1="312.0" x2="780" y2="312.0" stroke="#CC79A7" stroke-width="2" stroke-dasharray="7 4"/><text class="halo" x="88" y="304.0" font-size="13.5" fill="#1a1a1a">Median: 1.85×</text>
 <text x="430" y="408" text-anchor="middle" font-size="14" fill="#333">Total checkouts, 2006–2024 (log scale: each major step is 10×)</text>
 <text x="24" y="205" text-anchor="middle" font-size="14" fill="#333" transform="rotate(-90 24 205)">Peak year ÷ average year</text>
@@ -260,7 +260,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 
 
 <h3>Did digital lending concentrate attention, or spread it?</h3>
-<p class="figtitle">Did digital lending concentrate attention?</p><p class="figsub">Yearly top-10 share: all 499 titles vs. the 461 published by 2006</p>
+<p class="figtitle">Full-list concentration fell, but older books stayed flat</p><p class="figsub">Yearly top-10 share: all 499 titles vs. the 461 published by 2006</p>
 <figure aria-labelledby="fig4cap">
 <p class="figlegend"><svg class="sw" viewBox="0 0 34 6" aria-hidden="true"><line x1="0" y1="3" x2="34" y2="3" stroke="#D55E00" stroke-width="3.5"/></svg>All 499 titles · <svg class="sw" viewBox="0 0 34 6" aria-hidden="true"><line x1="0" y1="3" x2="34" y2="3" stroke="#5A6B76" stroke-width="3" stroke-dasharray="7 4"/></svg>Published by 2006 only (461 titles)</p>
 <p class="swipe-hint" aria-hidden="true">Swipe chart horizontally →</p>
@@ -320,7 +320,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 </ul></details>
 
 <details><summary>Accessibility notes</summary>
-<p>Colors use the Okabe–Ito colorblind-safe palette, and the three lines in Figure 1, plus the optional purple dash-dot overlay, also differ by dash pattern, so color is never the only cue. Text is near-black on white (contrast above 4.5:1); colored elements are lines, bars, and markers, not small text. Every chart has a text description; Figures 1, 2b, and 3–4 have data tables, Figure 1c has a ratio-band summary and a table of its labeled titles, the top-10 bars and yearly-#1 tiles are readable as ordinary lists, and key values are printed as text rather than conveyed by position alone. Figure 1c points carry hover titles, and the title search also enlarges the chosen point there, so no value depends on hover alone. The page is a single HTML file with no login. Every chart is a static SVG with a data table and is complete without JavaScript; one optional script adds the Figure 1 title search and Figure 1c point highlight, and links, disclosure controls, and the search are keyboard-focusable.</p></details>
+<p>Colors use the Okabe–Ito colorblind-safe palette, and the three lines in Figure 1, plus the optional purple dash-dot overlay, also differ by dash pattern, so color is never the only cue. Text is near-black on white (contrast above 4.5:1); colored elements are lines, bars, and markers, not small text. Every chart has a text description; Figures 1, 2b, and 3–4 have data tables, Figure 1c has a ratio-band summary and a table of its labeled titles, the top-10 bars and yearly-#1 tiles are readable as ordinary lists, and key values are printed as text rather than conveyed by position alone. Figure 1c points carry hover titles, and the title search also enlarges the chosen point there, so no value depends on hover alone. The page is a single HTML file with no login. Every chart is a static SVG with a data table and is complete without JavaScript; one optional script adds the Figure 1 title/author search with peak label, Figure 1b tile and Figure 2 row linkage, Figure 1c point details and era filter, and a Figure 1 hover year guide; links, disclosure controls, tiles, and the search are keyboard-focusable.</p></details>
 
 <details><summary>AI workflow &amp; verification</summary>
 <p>Tools and methods: Python/pandas aggregation of the supplied checkout data, implemented as a single HTML/SVG page (no login; static charts and data tables, plus one optional JavaScript search that overlays a chosen title on Figure 1 and highlights it in Figure 1c) with colorblind-safe colors and direct labels. Decision-making stays with the author: AI output was treated as draft material and hypotheses to test, not as conclusions, and the author reviewed the full page, every number, and the interpretation, and approved the final version. Muse (AI assistant) helped implement the aggregation, charts, search, and accessibility features and helped edit text; it was not a source of numbers. Every output was verified as follows:</p>
@@ -328,7 +328,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <thead><tr><th scope="col">Step</th><th scope="col">AI did</th><th scope="col">Human decision / verification</th></tr></thead>
 <tbody>
 <tr><th scope="row">Aggregation</th><td>Wrote Python/pandas code to group checkouts by title, year, era, and format</td><td>Totals recomputed by independent groupings; all agree at 2,214,192</td></tr>
-<tr><th scope="row">Chart code</th><td>Implemented the HTML/SVG charts, 499-title search, and Figure 1c scatter to accessibility criteria (direct labels, dash patterns, data tables)</td><td>Plotted points regenerated from the yearly CSV; endpoints, annotations, and all 499 scatter values checked against source rows</td></tr>
+<tr><th scope="row">Chart code</th><td>Implemented the HTML/SVG charts, 499-title search (title and author), Figure 1b/2 click linkage, Figure 1c scatter with era filter and detail card, sparklines, and hover guide to accessibility criteria (direct labels, dash patterns, data tables)</td><td>Plotted points regenerated from the yearly CSV; endpoints, annotations, and all 499 scatter values checked against source rows</td></tr>
 <tr><th scope="row">Claims</th><td>Proposed candidate patterns (concentration, surges, format flip) as hypotheses</td><td>No candidate was accepted on the AI’s say-so: each number was re-derived from the data, causal claims were removed, and the 461-title robustness check overturned the first concentration reading. The author reviewed and approved the final interpretation</td></tr>
 <tr><th scope="row">Text</th><td>Helped draft and edit the narrative and this disclosure</td><td>The author reviewed the full page, numbers, and interpretation and approved this final version</td></tr>
 </tbody></table></div>
@@ -366,7 +366,8 @@ function find(q){
   if(hits.length>1)return null;
   var ah=[];
   Object.keys(AUTHORS).forEach(function(a){if(normalize(a).indexOf(q)>-1)AUTHORS[a].forEach(function(tt){var b=byTitle[normalize(tt)];if(b)ah.push(b);});});
-  return ah.length===1?ah[0]:null;
+  if(ah.length){ah.sort(function(x,y){return y[1].split(",").reduce(function(s,v){return s+(+v||0);},0)-x[1].split(",").reduce(function(s,v){return s+(+v||0);},0);});return ah[0];}
+  return null;
 }
 var selectedPoint=null,selectedOrig=null;
 function clear(msg){
@@ -474,9 +475,9 @@ document.getElementById("scatterCardBtn").addEventListener("click",function(){
   var fig=document.querySelector('figure[aria-labelledby="fig1cap"]');
   if(fig&&fig.scrollIntoView)fig.scrollIntoView({behavior:"smooth",block:"start"});
 });
-Array.prototype.forEach.call(document.querySelectorAll(".timeline li"),function(li){
-  var em=li.querySelector("em");if(!em)return;
-  var book=find(em.textContent);if(!book)return;
+Array.prototype.forEach.call(document.querySelectorAll(".timeline li, ol.bars li.row"),function(li){
+  var em=li.querySelector("em")||li.querySelector(".label");if(!em)return;
+  var book=find(em.childNodes[0].textContent.trim());if(!book)return;
   li.className=(li.className?li.className+" ":"")+"tile-btn";
   li.setAttribute("tabindex","0");li.setAttribute("role","button");
   li.setAttribute("aria-label","Draw "+book[0]+" on Figure 1");
