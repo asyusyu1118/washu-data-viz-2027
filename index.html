@@ -57,10 +57,12 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 .book-card[hidden]{display:none}.book-card{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-left:5px solid #CC79A7;padding:10px 14px;margin:10px 0}
 .book-card .stats{font-weight:bold}
 .book-card button[aria-pressed="true"]{background:#8E3A6B;border-color:#8E3A6B}
+.timeline li.tile-btn,ol.bars li.tile-btn{position:relative;padding-right:1.4em}.timeline li.tile-btn::after,ol.bars li.tile-btn::after{content:"↗";position:absolute;right:.35em;top:.35em;color:#8E3A6B;font-weight:700;opacity:.75}
 </style></head><body>
 <header>
 <p class="kicker">WashU Love Data Week · Data Viz Competition</p>
 <h1>The “Greatest” Novels Don’t Stay on Top: They Keep Coming Back</h1>
+<p class="hook" style="font-family:var(--ui);font-weight:700;color:#8E3A6B;margin:.4em 0">Is your favorite classic actually read? Search all 499 novels</p>
 <p class="lede"><strong>Does being called a “greatest” novel mean being read steadily, year after year?</strong> In 2.21 million Seattle Public Library checkouts for 499 widely held novels (2006–2024), the answer is no. Attention arrives in waves, fades, and returns. The period ends with an 1813 novel, <em>Pride and Prejudice</em>, ranked #1.</p>
 </header>
 <main>
@@ -123,7 +125,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <button type="button" class="example" data-title="Twilight">Twilight</button>
 </div>
 <p class="readout" id="bookReadout" aria-live="polite"></p>
-<div class="book-card" id="bookCard" hidden><span class="stats" id="bookCardStats" aria-live="polite"></span><button type="button" id="bookZoom" class="secondary" aria-pressed="false">Zoom to selected book</button></div>
+<div class="book-card" id="bookCard" hidden><span class="stats" id="bookCardStats" aria-live="polite"></span><a href="#waves" style="font-family:var(--ui);font-weight:700">グラフを見る ↑</a><button type="button" id="bookZoom" class="secondary" aria-pressed="false">Zoom to selected book</button></div>
 <p class="hint">Years with no value in the data (for example, before a book was published) are left blank, not counted as zero.</p>
 </section>
 <noscript><p class="hint" style="font-family:var(--ui)">An interactive search that overlays any of the 499 titles on Figure 1 is available with JavaScript enabled; every chart and number on this page is complete without it.</p></noscript>
@@ -151,7 +153,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <tr><th scope="row">2024</th><td>4,422</td><td>2,782</td><td>1,879</td></tr></tbody></table></div></details>
 
 
-<p class="figtitle">The yearly #1 title, 2006–2024</p><p class="figsub">Eleven titles held the top spot; bar = that year’s #1 checkouts vs. the 7,863 peak · Click any tile to plot above</p>
+<p class="figtitle">The yearly #1 title, 2006–2024</p><p class="figsub">Eleven titles held the top spot; bar = that year’s #1 checkouts vs. the 7,863 peak · Tap any tile to compare on Figure 1 ↗</p>
 <figure id="fig1b" aria-labelledby="timelinecap">
 <ol class="timeline">
 <li style="border-top-color:#5F6D78"><span class="yr">2006</span><em>Harry Potter and the Half-Blood Prince</em><span class="n">1,333 checkouts</span><span class="volbar" style="width:17.0%" aria-hidden="true"></span></li>
@@ -209,7 +211,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 
 <h2 id="shelf">1. A small shelf does most of the work</h2>
 <p>The ten most-checked-out titles produce 13.1% of all checkouts; the top 50 produce 38.8%, while the bottom half of the list (250 titles) together produces only 14.5%. “Greatest” is a wide canon with a very busy top shelf. Series and school-friendly titles sit beside recent bestsellers and one novel from 1813.</p>
-<p class="figtitle">Top 10 titles by total checkouts</p><p class="figsub">2006–2024 · small line = each title’s yearly shape · Click any row to compare on Figure 1</p>
+<p class="figtitle">Top 10 titles by total checkouts</p><p class="figsub">2006–2024 · small line = each title’s yearly shape · Tap any row to compare on Figure 1 ↗</p>
 <figure aria-labelledby="fig2cap">
 <ol class="bars">
 <li class="row"><span class="label">Gone Girl <small>Gillian Flynn, 2012</small></span><span class="track"><span class="bar" style="width:100.0%;background:#0072B2"></span></span><svg class="spark" viewBox="0 0 60 24" width="60" height="24" aria-hidden="true"><polyline fill="none" stroke="#0072B2" stroke-width="1.8" points="20.7,16.1 23.8,2.0 26.9,6.6 30.0,7.9 33.1,15.3 36.2,17.7 39.3,18.1 42.4,17.6 45.6,18.3 48.7,19.8 51.8,19.0 54.9,17.5 58.0,17.0"/></svg><b>34,984</b></li>
@@ -330,12 +332,8 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <p>Colors use the Okabe–Ito colorblind-safe palette, and the three lines in Figure 1, plus the optional purple dash-dot overlay, also differ by dash pattern, so color is never the only cue. Text is near-black on white (contrast above 4.5:1); colored elements are lines, bars, and markers, not small text. Every chart has a text description; Figures 1, 2b, and 3–4 have data tables, Figure 1c has a ratio-band summary and a table of its labeled titles, the top-10 bars and yearly-#1 tiles are readable as ordinary lists, and key values are printed as text rather than conveyed by position alone. Figure 1c points carry hover titles, and the title search also enlarges the chosen point there, so no value depends on hover alone. The page is a single HTML file with no login. Every chart is a static SVG with a data table and is complete without JavaScript; one optional script adds the Figure 1 title/author search with peak label, Figure 1b tile and Figure 2 row linkage, Figure 1c point details and era filter, and a Figure 1 hover year guide; links, disclosure controls, tiles, and the search are keyboard-focusable.</p></details>
 
 <details><summary>AI workflow &amp; verification</summary>
-<p><strong>Author role &amp; AI use:</strong> I defined the research question, narrative structure, visual and accessibility criteria (Okabe–Ito palette, direct labels, data tables, no-login single HTML), and all verification checks. I used Muse (AI assistant) as a coding and editing aid to help write the Python/pandas aggregation scripts, implement the HTML/SVG charts and optional JavaScript interactions (title/author search with mini report card and zoom, Figure 1b/2 click linkage, Figure 1c era filter, random picker, sparklines, hover guide), and polish English phrasing.</p>
-<p><strong>Verification &amp; human overrides:</strong> Muse was never a source of numbers, and every figure and claim was independently verified against the raw dataset:</p>
-<ul>
-<li>Recomputed totals across independent groupings (by title, year, and era), matching at 2,214,192 checkouts, and corrected an early bottom-half share from 14.4% (249 titles) to 14.5% (250 titles).</li>
-<li>Stripped causal claims and designed a 461-title fixed-cohort check (titles published by 2006) that overturned the initial reading that digital lending lowered concentration (Figure 4).</li>
-</ul>
+<p><strong>Tools &amp; methods:</strong> I analyzed the checkout data in Python (pandas), grouping by title, year, publication era, and format, and designed a single no-login HTML page built around static SVG charts, direct labels, colorblind-safe (Okabe–Ito) colors, dash patterns, and data tables for every figure. All charts work without JavaScript, including Figure 2 sparklines; an optional client-side script adds title/author search with a book summary card and Y-axis zoom, click-to-plot links from Figures 1b and 2, an era filter and random picker in Figure 1c, and a hover year guide.</p>
+<p><strong>AI disclosure, revision &amp; verification:</strong> I defined the research question, structure, visual/accessibility standards, and verification checks. I used Muse (AI assistant) as a coding and copyediting aid to draft Python aggregation scripts, implement HTML/SVG/JS components, and tighten English phrasing; Muse was never a source of numbers. I reviewed and revised every chart, label, and claim against the raw dataset: I recomputed totals across independent groupings (matching at 2,214,192 checkouts) and fixed an early bottom-half share from 14.4% (249 titles) to 14.5% (250 titles); I resolved label overlaps and UX friction through multiple visual checks; and I stripped causal claims and ran a 461-title fixed-cohort check (published by 2006) that overturned the initial reading that digital lending lowered concentration (Figure 4).</p>
 </details>
 
 <h2>Sources and credits</h2>
