@@ -52,6 +52,11 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 .scatter-card button{min-height:40px;padding:7px 14px;font:inherit;font-weight:bold;border:1.5px solid #005A8C;border-radius:4px;background:#005A8C;color:#fff;cursor:pointer}
 .timeline li.tile-btn,ol.bars li.tile-btn{cursor:pointer}ol.bars li.tile-btn:hover,ol.bars li.tile-btn:focus-visible{outline:2.5px solid #005A8C;outline-offset:2px}
 .timeline li.tile-btn:hover,.timeline li.tile-btn:focus-visible{outline:2.5px solid #005A8C;outline-offset:2px}
+.timeline li.tile-btn,ol.bars li.tile-btn{transition:transform .15s ease,box-shadow .15s ease}
+.timeline li.tile-btn:hover,ol.bars li.tile-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,26,26,.18)}
+.book-card[hidden]{display:none}.book-card{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-left:5px solid #CC79A7;padding:10px 14px;margin:10px 0}
+.book-card .stats{font-weight:bold}
+.book-card button[aria-pressed="true"]{background:#8E3A6B;border-color:#8E3A6B}
 </style></head><body>
 <header>
 <p class="kicker">WashU Love Data Week · Data Viz Competition</p>
@@ -99,7 +104,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <circle cx="299.6" cy="44.5" r="5" fill="#0072B2"/><text class="halo" x="309.6" y="36.5" font-size="14" fill="#1a1a1a">2013 peak: 7,523</text><circle cx="535.4" cy="81.2" r="5" fill="#009E73"/><text class="halo" x="535.4" y="62" text-anchor="middle" font-size="14" fill="#1a1a1a">2020 peak: 6,670</text>
 <g id="overlayLayer" aria-hidden="true"></g>
 </svg></div>
-<figcaption id="fig1cap"><strong>Figure 1: Three ways to be “great.”</strong> Yearly checkouts at Seattle Public Library. Lines differ by color <em>and</em> dash pattern, and each is labeled directly at its 2024 value; no legend lookup needed. <em>Gone Girl</em> has no values before its 2012 publication.</figcaption>
+<figcaption id="fig1cap"><strong>Figure 1: Three ways to be “great.”</strong> Yearly checkouts at Seattle Public Library. Lines differ by color <em>and</em> dash pattern, and each is labeled directly at its 2024 value; no legend lookup needed. <em>Gone Girl</em> has no values before its 2012 publication. <span class="hint">Cultural context (not proven cause): 2017 Hulu adaptation of <em>The Handmaid’s Tale</em>; 2020 COVID-19 library closures.</span></figcaption>
 </figure>
 <section class="book-search" id="bookSearch" hidden aria-labelledby="bookSearchHeading">
 <h3 id="bookSearchHeading">Try it: find your favorite among the 499</h3>
@@ -117,6 +122,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <button type="button" class="example" data-title="Twilight">Twilight</button>
 </div>
 <p class="readout" id="bookReadout" aria-live="polite"></p>
+<div class="book-card" id="bookCard" hidden><span class="stats" id="bookCardStats" aria-live="polite"></span><button type="button" id="bookZoom" class="secondary" aria-pressed="false">Zoom to selected book</button></div>
 <p class="hint">Years with no value in the data (for example, before a book was published) are left blank, not counted as zero.</p>
 </section>
 <noscript><p class="hint" style="font-family:var(--ui)">An interactive search that overlays any of the 499 titles on Figure 1 is available with JavaScript enabled; every chart and number on this page is complete without it.</p></noscript>
@@ -144,7 +150,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <tr><th scope="row">2024</th><td>4,422</td><td>2,782</td><td>1,879</td></tr></tbody></table></div></details>
 
 
-<p class="figtitle">The yearly #1 title, 2006–2024</p><p class="figsub">Eleven titles held the top spot; bar = that year’s #1 checkouts vs. the 7,863 peak</p>
+<p class="figtitle">The yearly #1 title, 2006–2024</p><p class="figsub">Eleven titles held the top spot; bar = that year’s #1 checkouts vs. the 7,863 peak · Click any tile to plot above</p>
 <figure aria-labelledby="timelinecap">
 <ol class="timeline">
 <li style="border-top-color:#5F6D78"><span class="yr">2006</span><em>Harry Potter and the Half-Blood Prince</em><span class="n">1,333 checkouts</span><span class="volbar" style="width:17.0%" aria-hidden="true"></span></li>
@@ -175,7 +181,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <h3>The waves are not just three examples</h3>
 <p>Figure 1 shows three histories. Figure 1c plots all 499 titles by total checkouts and by how peak-heavy each history is: its best year divided by its average year. The median title peaks at 1.85× its average year; 200 titles peak at 2× or more, and 62 at 3× or more. Steadier titles sit near the bottom, while wave-like histories rise toward the top, at every level of total popularity.</p>
 <p class="figtitle">Every title: popularity vs. peak-heaviness</p><p class="figsub">All 499 titles · total checkouts (log scale) against peak year ÷ average year</p>
-<div class="era-filter" id="eraFilter" hidden role="group" aria-label="Filter scatter plot by era"><button type="button" data-era="all" aria-pressed="true">All</button><button type="button" data-era="pre1900" aria-pressed="false">Pre-1900</button><button type="button" data-era="1900s" aria-pressed="false">1900–49</button><button type="button" data-era="1950s" aria-pressed="false">1950–99</button><button type="button" data-era="2000s" aria-pressed="false">2000+</button></div>
+<div class="era-filter" id="eraFilter" hidden role="group" aria-label="Filter scatter plot by era"><button type="button" data-era="all" aria-pressed="true">All</button><button type="button" data-era="pre1900" aria-pressed="false">Pre-1900</button><button type="button" data-era="1900s" aria-pressed="false">1900–49</button><button type="button" data-era="1950s" aria-pressed="false">1950–99</button><button type="button" data-era="2000s" aria-pressed="false">2000+</button><button type="button" id="randomTitle">Pick a random title</button></div>
 <figure id="all499" aria-labelledby="fig1ccap">
 <p class="swipe-hint" aria-hidden="true">Swipe chart horizontally →</p>
 <div class="scroll-x" tabindex="0" role="region" aria-label="Figure 1c scatter plot, scroll horizontally on small screens"><svg viewBox="0 0 1080 430" role="img" aria-labelledby="scatterTitle scatterDesc">
@@ -202,7 +208,7 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 
 <h2 id="shelf">1. A small shelf does most of the work</h2>
 <p>The ten most-checked-out titles produce 13.1% of all checkouts; the top 50 produce 38.8%, while the bottom half of the list (250 titles) together produces only 14.5%. “Greatest” is a wide canon with a very busy top shelf. Series and school-friendly titles sit beside recent bestsellers and one novel from 1813.</p>
-<p class="figtitle">Top 10 titles by total checkouts</p><p class="figsub">2006–2024 · small line = each title’s yearly shape</p>
+<p class="figtitle">Top 10 titles by total checkouts</p><p class="figsub">2006–2024 · small line = each title’s yearly shape · Click any row to compare on Figure 1</p>
 <figure aria-labelledby="fig2cap">
 <ol class="bars">
 <li class="row"><span class="label">Gone Girl <small>Gillian Flynn, 2012</small></span><span class="track"><span class="bar" style="width:100.0%;background:#0072B2"></span></span><svg class="spark" viewBox="0 0 60 24" width="60" height="24" aria-hidden="true"><polyline fill="none" stroke="#0072B2" stroke-width="1.8" points="20.7,16.1 23.8,2.0 26.9,6.6 30.0,7.9 33.1,15.3 36.2,17.7 39.3,18.1 42.4,17.6 45.6,18.3 48.7,19.8 51.8,19.0 54.9,17.5 58.0,17.0"/></svg><b>34,984</b></li>
@@ -323,17 +329,10 @@ body{font-variant-numeric:tabular-nums}.figtitle{font-family:var(--ui);font-weig
 <p>Colors use the Okabe–Ito colorblind-safe palette, and the three lines in Figure 1, plus the optional purple dash-dot overlay, also differ by dash pattern, so color is never the only cue. Text is near-black on white (contrast above 4.5:1); colored elements are lines, bars, and markers, not small text. Every chart has a text description; Figures 1, 2b, and 3–4 have data tables, Figure 1c has a ratio-band summary and a table of its labeled titles, the top-10 bars and yearly-#1 tiles are readable as ordinary lists, and key values are printed as text rather than conveyed by position alone. Figure 1c points carry hover titles, and the title search also enlarges the chosen point there, so no value depends on hover alone. The page is a single HTML file with no login. Every chart is a static SVG with a data table and is complete without JavaScript; one optional script adds the Figure 1 title/author search with peak label, Figure 1b tile and Figure 2 row linkage, Figure 1c point details and era filter, and a Figure 1 hover year guide; links, disclosure controls, tiles, and the search are keyboard-focusable.</p></details>
 
 <details><summary>AI workflow &amp; verification</summary>
-<p>I set the question, structure, accessibility criteria (colorblind-safe colors, direct labels, data tables, no login), and verification design, and I used Muse (AI assistant) for code implementation and text-editing help. Tools and methods: Python/pandas aggregation of the supplied checkout data, implemented as a single HTML/SVG page (no login; static charts and data tables, plus one optional JavaScript search that overlays a chosen title on Figure 1 and highlights it in Figure 1c) with colorblind-safe colors and direct labels. I treated AI output as draft material and hypotheses to test, not as conclusions; I reviewed the full page, every number, and the interpretation, and approved the final version. Muse was not a source of numbers. Every output was verified as follows:</p>
-<div class="scroll-x" tabindex="0" role="region" aria-label="AI disclosure data table, scroll horizontally on small screens"><table><caption>How AI was used, and how each output was verified</caption>
-<thead><tr><th scope="col">Step</th><th scope="col">I designed / decided</th><th scope="col">AI helped with</th></tr></thead>
-<tbody>
-<tr><th scope="row">Aggregation</th><td>I specified the groupings (title, year, era, format) and recomputed totals by independent groupings; all agree at 2,214,192</td><td>Wrote Python/pandas code to group checkouts</td></tr>
-<tr><th scope="row">Chart code</th><td>I set the design and accessibility criteria and checked plotted points against the yearly CSV, including all 499 scatter values</td><td>Implemented the HTML/SVG charts, 499-title search, click linkage, scatter with era filter, sparklines, and hover guide</td></tr>
-<tr><th scope="row">Claims</th><td>I used AI as a sounding board for candidate patterns, then decided what to adopt or reject: I re-derived each number, I cut causal claims, and I designed the 461-title robustness check that overturned the first concentration reading</td><td>Suggested candidate patterns (concentration, surges, format flip) as hypotheses to test</td></tr>
-<tr><th scope="row">Text</th><td>I reviewed the full page, numbers, and interpretation and approved this final version</td><td>Helped draft and edit the narrative and this disclosure</td></tr>
-</tbody></table></div>
-<p>One check changed the conclusion. The full list first suggested that concentration fell as lending went digital. Rather than accept that apparent result, I ran a robustness check using only the 461 titles published by 2006, and the fall disappeared (Figure 4). The page therefore reports the narrower finding: the decline mainly reflects newer hits aging.</p>
-<p>No AI-generated number appears on this page without recomputation from the dataset.</p></details>
+<p><strong>What I decided.</strong> I set the question, the structure, the accessibility criteria (colorblind-safe colors, direct labels, data tables, no login), and the verification design. I decided which patterns to claim and which to cut: I cut causal claims, and I designed the 461-title robustness check described below. I reviewed the full page, every number, and the interpretation, and approved the final version.</p>
+<p><strong>What Muse helped with.</strong> I used Muse (AI assistant) for code implementation and English editing help: Python/pandas aggregation grouped by title, year, era, and format, and the single HTML/SVG page (static charts and data tables, plus one optional script for title/author search with a mini report card and zoom, Figure 1b/2 click linkage, Figure 1c era filter and random-title picker, sparklines, and a hover year guide). For candidate patterns I used AI as a sounding board and treated its output as hypotheses to test, not conclusions; Muse was not a source of numbers.</p>
+<p><strong>What I checked and corrected.</strong> I recomputed totals by independent groupings (all agree at 2,214,192) and checked plotted points, including all 499 scatter values, against source rows. Recomputation caught a bottom-half share that was 14.4% for 249 titles; I corrected it to 14.5% for 250. One check changed the conclusion: the full list first suggested concentration fell as lending went digital, so I ran a robustness check on the 461 titles published by 2006 and the fall disappeared (Figure 4) — the decline mainly reflects post-2006 hits aging. No AI-generated number appears on this page without recomputation from the dataset.</p>
+</details>
 
 <h2>Sources and credits</h2>
 <p>Responsible Datasets in Context, “Library Checkouts for the Top 500 ‘Greatest’ Novels,” combining OCLC’s Top 500 list with Seattle Public Library open checkout data, CC BY 4.0: <a href="https://www.responsible-datasets-in-context.com/posts/spl-500-novels/">responsible-datasets-in-context.com/posts/spl-500-novels</a> · Seattle Open Data, “Checkouts by Title”: <a href="https://data.seattle.gov/Community-and-Culture/Checkouts-by-Title/tmmm-ytt6/about_data">data.seattle.gov</a></p>
@@ -350,13 +349,16 @@ BOOKS.forEach(function(b){
 });
 function normalize(s){return s.toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/\s+/g," ").trim();}
 function x(year){return 64+(year-2006)*606/18;}
-function y(v){return 368-v*86/2000;}
+var yMax=8000,currentBook=null,zoomOn=false,redrawing=false;
+function y(v){return 368-v*344/yMax;}
 var input=document.getElementById("bookInput"),
     readout=document.getElementById("bookReadout"),
     layer=document.getElementById("overlayLayer"),
     NS="http://www.w3.org/2000/svg";
 var AUTHORS={"Gillian Flynn": ["Gone Girl"], "Margaret Atwood": ["The Handmaid's Tale"], "J.K. Rowling": ["Harry Potter and the Sorcerer's Stone", "Harry Potter and the Chamber of Secrets", "Harry Potter and the Prisoner of Azkaban", "Harry Potter and the Half-Blood Prince", "Harry Potter and the Goblet of Fire", "Harry Potter and the Deathly Hallows", "Harry Potter and the Order of the Phoenix"], "Markus Zusak": ["The Book Thief"], "Stephenie Meyer": ["Twilight", "Breaking Dawn"], "Lois Lowry": ["The Giver"], "Suzanne Collins": ["The Hunger Games", "Catching Fire", "Mockingjay"], "Paula Hawkins": ["The Girl on the Train"], "Jane Austen": ["Pride and Prejudice", "Persuasion", "Sense and Sensibility"], "Madeleine L'Engle": ["A Wrinkle in Time"], "Stieg Larsson": ["The Girl With the Dragon Tattoo", "The Girl Who Kicked the Hornet's Nest", "The Girl Who Played With Fire"], "Rick Riordan": ["The Lightning Thief", "The Sea of Monsters"], "Kathryn Stockett": ["The Help"], "J.R.R. Tolkien": ["The Hobbit, or, There and Back Again", "The Fellowship of the Ring", "The Two Towers", "The Return of the King"], "Ransom Riggs": ["Miss Peregrine's Home for Peculiar Children"], "Philip Pullman": ["The Golden Compass", "The Subtle Knife", "The Amber Spyglass"], "Harper Lee": ["To Kill a Mockingbird", "Go Set a Watchman"], "James Dashner": ["The Maze Runner"], "Ken Follett": ["The Pillars of the Earth"], "Toni Morrison": ["Beloved"], "F. Scott Fitzgerald": ["The Great Gatsby"], "Paulo Coelho": ["The Alchemist"], "Douglas Adams": ["The Hitchhiker's Guide to the Galaxy"], "Louisa May Alcott": ["Little Women"], "Ray Bradbury": ["Fahrenheit 451"], "Dan Brown": ["Inferno", "The Lost Symbol"], "Sherman Alexie": ["The Absolutely True Diary of a Part-time Indian"], "Aldous Huxley": ["Brave New World"], "John Green": ["The Fault In Our Stars", "Looking for Alaska"], "Cormac McCarthy": ["The Road"], "L.M. Montgomery": ["Anne of Green Gables"], "P.L. Travers": ["Mary Poppins"], "Orson Scott Card": ["Ender's Game"], "Stephen King": ["The Stand", "The Gunslinger", "It"], "Khaled Hosseini": ["The Kite Runner", "A Thousand Splendid Suns"], "Sara Gruen": ["Water for Elephants"], "E.B. White": ["Charlotte's Web"], "Eoin Colfer": ["Artemis Fowl"], "Herman Melville": ["Moby Dick"], "Neil Gaiman": ["The Graveyard Book", "Coraline"], "Christopher Paolini": ["Eragon"], "Leo Tolstoy": ["Anna Karenina"], "Roald Dahl": ["James and the Giant Peach", "The BFG", "Matilda"], "Alexandre Dumas": ["The Count of Monte Cristo"], "Yann Martel": ["Life of Pi"], "George Orwell": ["Animal Farm"], "Kazuo Ishiguro": ["The Remains of the Day"], "Gabriel García Márquez": ["One Hundred Years of Solitude", "Love in the Time of Cholera"], "George R.R. Martin": ["A Game of Thrones"], "Agatha Christie": ["Murder on the Orient Express", "And Then There Were None"], "Jeff Kinney": ["Diary of a Wimpy Kid: The Long Haul"], "C.S. Lewis": ["The Lion, the Witch, and the Wardrobe"], "Mary Shelley": ["Frankenstein, or, the Modern Prometheus"], "Kurt Vonnegut": ["Slaughterhouse-Five"], "Gary Paulsen": ["Hatchet"], "Mark Haddon": ["The Curious Incident of the Dog In the Night-Time"], "Emma Donoghue": ["Room"], "Kenneth Grahame": ["The Wind in the Willows"], "Bram Stoker": ["Dracula"], "J.D. Salinger": ["The Catcher in the Rye"], "Norton Juster": ["The Phantom Tollbooth"], "George Eliot": ["Middlemarch"], "Miguel de Cervantes": ["Don Quixote"], "Zora Neale Hurston": ["Their Eyes Were Watching God"], "Oscar Wilde": ["The Picture of Dorian Gray"], "Charles Dickens": ["A Tale of Two Cities"], "Louis Sachar": ["Holes"], "Daphne Du Maurier": ["Rebecca"], "Beverly Cleary": ["Ramona and her Father"], "Hermann Hesse": ["Siddhartha"]};
 var ALIASES={"1984":"nineteen eighty-four","20000":"20,000 leagues under the sea"};
+var TOTALS={};BOOKS.forEach(function(b){TOTALS[b[0]]=b[1].split(",").reduce(function(t,v){return t+(+v||0);},0);});
+function rankOf(book){var t=TOTALS[book[0]],r=1;BOOKS.forEach(function(b){if(TOTALS[b[0]]>t)r++;});return r;}
 function find(q){
   q=normalize(q);if(!q)return null;
   if(ALIASES[q])q=ALIASES[q];
@@ -380,11 +382,13 @@ function clear(msg){
     selectedPoint=null;selectedOrig=null;
   }
   readout.textContent=msg||"";
+  currentBook=null;if(zoomOn&&!redrawing)setZoom(false);
+  var _bc=document.getElementById("bookCard");if(_bc)_bc.hidden=true;
   Array.prototype.forEach.call(document.querySelectorAll("#waves svg > polyline"),function(pl){pl.removeAttribute("opacity");});
   var _card=document.getElementById("scatterCard");if(_card&&msg!==undefined)_card.hidden=true;
 }
 function draw(book){
-  clear("");
+  clear("");currentBook=book;
   var vals=book[1].split(",").map(function(s){return s===""?null:+s;});
   var run=[];
   function flush(){
@@ -431,6 +435,9 @@ function draw(book){
     " in "+peak.year+" \u00b7 "+(last===null?"no 2024 value in the data":last.toLocaleString("en-US")+" in 2024")+
     " \u00b7 "+total.toLocaleString("en-US")+" total, "+present[0].year+"\u2013"+present[present.length-1].year+
     " \u00b7 peak is "+ratio.toFixed(2)+"\u00d7 its average year (highlighted in Figure 1c).";
+  var bc=document.getElementById("bookCard");
+  if(bc){bc.hidden=false;
+    document.getElementById("bookCardStats").textContent=book[0]+" \u00b7 #"+rankOf(book)+" of 499 by total checkouts \u00b7 "+total.toLocaleString("en-US")+" total \u00b7 peak "+peak.v.toLocaleString("en-US")+" in "+peak.year+" \u00b7 peak "+ratio.toFixed(2)+"\u00d7 its average year (median 1.85\u00d7) \u2014 "+(ratio>1.85?"more wave-driven than the typical title":"steadier than the typical title")+".";}
   var pts=document.querySelectorAll(".scatter-point");
   for(var i=0;i<pts.length;i++){if(normalize(pts[i].getAttribute("data-title"))===normalize(book[0])){selectedPoint=pts[i];break;}}
   if(selectedPoint){
@@ -489,9 +496,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".timeline li, ol.bars li
 });
 var ef=document.getElementById("eraFilter");
 if(ef){ef.hidden=false;
-  Array.prototype.forEach.call(ef.querySelectorAll("button"),function(btn){
+  Array.prototype.forEach.call(ef.querySelectorAll("button[data-era]"),function(btn){
     btn.addEventListener("click",function(){
-      Array.prototype.forEach.call(ef.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      Array.prototype.forEach.call(ef.querySelectorAll("button[data-era]"),function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
       var e=btn.getAttribute("data-era");
       Array.prototype.forEach.call(document.querySelectorAll(".scatter-point"),function(pt){
         if(e==="all"||pt.getAttribute("data-era")===e){pt.removeAttribute("opacity");}
@@ -509,6 +516,46 @@ if(fig1svg){var ch=document.createElementNS(NS,"g");ch.setAttribute("aria-hidden
     ch.innerHTML='<line x1="'+cx+'" y1="24" x2="'+cx+'" y2="368" stroke="#5F6D78" stroke-width="1" stroke-dasharray="3 3"/><text x="'+cx+'" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">'+yr+'</text>';
   });
   fig1svg.addEventListener("mouseleave",function(){ch.innerHTML="";});}
+var baseLines=Array.prototype.slice.call(document.querySelectorAll("#waves svg > polyline"));
+baseLines.forEach(function(pl){pl.setAttribute("data-orig-points",pl.getAttribute("points"));});
+var _svg=document.querySelector("#waves svg");
+if(_svg){var _defs=document.createElementNS(NS,"defs");
+  _defs.innerHTML='<clipPath id="fig1Clip"><rect x="64" y="24" width="606" height="344"/></clipPath>';
+  _svg.insertBefore(_defs,_svg.firstChild);
+  baseLines.forEach(function(pl){pl.setAttribute("clip-path","url(#fig1Clip)");});}
+var gridLabels=Array.prototype.slice.call(document.querySelectorAll('#waves svg > text[x="56"]'));
+var decoEls=Array.prototype.slice.call(document.querySelectorAll("#waves svg > line, #waves svg > circle, #waves svg > text")).filter(function(el){
+  if(el.tagName==="text"&&(el.getAttribute("x")==="56"||el.getAttribute("y")==="392"))return false;
+  if(el.tagName==="line"&&el.getAttribute("x1")==="64"&&el.getAttribute("x2")==="670")return false;
+  return true;});
+function niceCeil(v){var p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;
+  return (m<=1?1:m<=1.25?1.25:m<=1.6?1.6:m<=2?2:m<=2.5?2.5:m<=4?4:m<=5?5:m<=8?8:10)*p;}
+function setZoom(on){
+  zoomOn=on;
+  var btn=document.getElementById("bookZoom");
+  if(btn)btn.setAttribute("aria-pressed",on?"true":"false");
+  if(on&&currentBook){
+    var vals=currentBook[1].split(",").map(function(t){return t===""?0:+t;});
+    yMax=niceCeil(Math.max.apply(null,vals)*1.15);
+  }else{yMax=8000;}
+  baseLines.forEach(function(pl){
+    var pts=pl.getAttribute("data-orig-points").trim().split(/\s+/).map(function(pt){
+      var xy=pt.split(","),v=(368-(+xy[1]))*8000/344;
+      return xy[0]+","+y(v).toFixed(1);});
+    pl.setAttribute("points",pts.join(" "));
+  });
+  gridLabels.forEach(function(t,i){var v=yMax*i/4;
+    t.textContent=(Math.round(v*10)/10).toLocaleString("en-US");});
+  decoEls.forEach(function(el){el.style.display=on?"none":"";});
+  if(currentBook){var b=currentBook;redrawing=true;draw(b);redrawing=false;if(on){zoomOn=true;
+    var btn2=document.getElementById("bookZoom");if(btn2)btn2.setAttribute("aria-pressed","true");}}
+}
+var zoomBtn=document.getElementById("bookZoom");
+if(zoomBtn)zoomBtn.addEventListener("click",function(){if(currentBook)setZoom(!zoomOn);});
+var randBtn=document.getElementById("randomTitle");
+if(randBtn)randBtn.addEventListener("click",function(){
+  var book=BOOKS[Math.floor(Math.random()*BOOKS.length)];
+  input.value=book[0];draw(book);});
 document.getElementById("bookSearch").hidden=false;
 })();
 </script>
